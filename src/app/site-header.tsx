@@ -2,10 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { MessageCircle, Menu } from "lucide-react";
-
-const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(
-  "Hola, quiero cotizar un servicio industrial con UROS.",
-)}`;
+import { whatsappUrl } from "./whatsapp";
 
 const navigationItems = [
   { label: "INICIO", href: "#inicio" },

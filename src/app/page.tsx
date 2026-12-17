@@ -16,6 +16,7 @@ import {
 import ScrollReveal from "./scroll-reveal";
 import ScrollCarousel from "./scroll-carousel";
 import SiteHeader from "./site-header";
+import { whatsappUrl } from "./whatsapp";
 
 const services = [
   {
@@ -84,14 +85,10 @@ function QuoteLink({
   children: React.ReactNode;
   className?: string;
 }) {
-  const message = encodeURIComponent(
-    "Hola, quiero cotizar un servicio industrial con UROS.",
-  );
-
   return (
     <a
       className={`button button--primary ${className}`}
-      href={`https://wa.me/?text=${message}`}
+      href={whatsappUrl}
       rel="noreferrer"
       target="_blank"
     >
@@ -213,7 +210,7 @@ export default function Home() {
                 <p>{service.description}</p>
                 <a
                   aria-label={`Solicitar cotización: ${service.title}`}
-                  href={`https://wa.me/?text=${encodeURIComponent(`Hola, quiero cotizar: ${service.title}.`)}`}
+                  href={whatsappUrl}
                   rel="noreferrer"
                   target="_blank"
                 >
