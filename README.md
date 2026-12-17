@@ -21,7 +21,6 @@ Open [http://localhost:3000](http://localhost:3000) to view the site.
 
 ## Before launch
 
-- Replace the WhatsApp links with UROS's verified business number.
 - Confirm service descriptions, service area, and business contact details.
 
 The page is structured as a single landing page with anchored sections for services, company information, and contact.

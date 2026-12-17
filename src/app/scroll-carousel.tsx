@@ -24,6 +24,7 @@ export default function ScrollCarousel({
     const pin = pinRef.current;
     const viewport = viewportRef.current;
     const track = trackRef.current;
+    const mobileViewport = window.matchMedia("(max-width: 640px)");
 
     if (!section || !pin || !viewport || !track) {
       return;
@@ -34,24 +35,46 @@ export default function ScrollCarousel({
     let scrollDistance = 0;
     let sectionTop = 0;
     let scrollFrame = 0;
+    let currentOffset = 0;
+    let lastFrameTime = 0;
+    let hasPositioned = false;
 
-    const updatePosition = () => {
-      if (scrollFrame) {
-        return;
+    const renderPosition = (time: number) => {
+      scrollFrame = 0;
+      const progress =
+        scrollDistance === 0
+          ? 0
+          : Math.min(
+              1,
+              Math.max(0, (window.scrollY - sectionTop) / scrollDistance),
+            );
+      const targetOffset = -scrollDistance * progress;
+
+      if (!hasPositioned || !mobileViewport.matches) {
+        currentOffset = targetOffset;
+        lastFrameTime = 0;
+        hasPositioned = true;
+      } else {
+        const elapsed = lastFrameTime === 0 ? 16 : time - lastFrameTime;
+        const smoothing = 1 - Math.exp(-elapsed / 45);
+        currentOffset += (targetOffset - currentOffset) * smoothing;
+        lastFrameTime = time;
+
+        if (Math.abs(targetOffset - currentOffset) < 0.5) {
+          currentOffset = targetOffset;
+          lastFrameTime = 0;
+        } else {
+          scrollFrame = window.requestAnimationFrame(renderPosition);
+        }
       }
 
-      scrollFrame = window.requestAnimationFrame(() => {
-        scrollFrame = 0;
-        const progress =
-          scrollDistance === 0
-            ? 0
-            : Math.min(
-                1,
-                Math.max(0, (window.scrollY - sectionTop) / scrollDistance),
-              );
+      track.style.transform = `translate3d(${currentOffset}px, 0, 0)`;
+    };
 
-        track.style.transform = `translate3d(${-scrollDistance * progress}px, 0, 0)`;
-      });
+    const updatePosition = () => {
+      if (!scrollFrame) {
+        scrollFrame = window.requestAnimationFrame(renderPosition);
+      }
     };
 
     const measure = () => {
